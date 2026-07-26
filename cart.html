@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier - Jimis Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Jimis Store</h1>
+    </header>
+
+    <main class="shop-container">
+        <h2 class="section-title">Mon Panier 🛒</h2>
+
+        <div id="cart-content" class="cart-layout">
+            <div id="cart-items" class="cart-items-list">
+                
+            </div>
+
+            <div class="cart-summary">
+                <h3>Récapitulatif</h3>
+                <div class="summary-line">
+                    <span>Sous-total:</span>
+                    <span id="subtotal-price">0 DT</span>
+                </div>
+                <div class="summary-line">
+                    <span>Livraison:</span>
+                    <span id="shipping-price">7 DT</span>
+                </div>
+                <hr>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <span id="total-price">0 DT</span>
+                </div>
+
+                <!-- Formulaire d'informations de livraison avec FormSubmit -->
+                <div id="checkout-form-container" class="checkout-form-box">
+                    <h3 style="color: #EE80B5; margin-bottom: 15px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+                        🚚 معلومات التوصيل (Informations de Livraison)
+                    </h3>
+                    
+                    <form action="https://formsubmit.co/adminmariem127.0@gmail.com" method="POST" onsubmit="saveOrderToFirebaseBeforeSubmit(event)">
+                        
+                        <!-- إعدادات إرسال الإيميل التلقائية -->
+                        <input type="hidden" name="_subject" value="📦 طلب جديد من الموقع!">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <!-- حقل مخفي يحتوي على تفاصيل الطلبية كاملة -->
+                        <input type="hidden" name="تفاصيل_الطلب" id="email-cart-details">
+
+                        <div class="checkout-form-grid">
+                            <div>
+                                <label>الاسم واللقب *</label>
+                                <input type="text" name="الاسم واللقب" id="client-name" required placeholder="مثال: مريم العبيدي">
+                            </div>
+                            <div>
+                                <label>رقم الهاتف *</label>
+                                <input type="tel" name="رقم الهاتف" id="client-phone" required placeholder="مثال: 50123456" pattern="[0-9]{8}" title="الرجاء أدخال رقم هاتف متكون من 8 أرقام">
+                            </div>
+                        </div>
+
+                        <div class="checkout-form-grid">
+                            <div>
+                                <label>الولاية (Gouvernorat) *</label>
+                                <select name="الولاية" id="client-state" required style="background: #fff;">
+                                    <option value="">اختر الولاية...</option>
+                                    <option value="Ariana">أريانة (Ariana)</option>
+                                    <option value="Béja">باجة (Béja)</option>
+                                    <option value="Ben Arous">بن عروس (Ben Arous)</option>
+                                    <option value="Bizerte">بنزرت (Bizerte)</option>
+                                    <option value="Gabès">قابس (Gabès)</option>
+                                    <option value="Gafsa">قفصة (Gafsa)</option>
+                                    <option value="Jendouba">جندوبة (Jendouba)</option>
+                                    <option value="Kairouan">القيروان (Kairouan)</option>
+                                    <option value="Kasserine">القصرين (Kasserine)</option>
+                                    <option value="Kébili">قبلي (Kébili)</option>
+                                    <option value="Kef">الكاف (Kef)</option>
+                                    <option value="Mahdia">المهدية (Mahdia)</option>
+                                    <option value="Manouba">منوبة (Manouba)</option>
+                                    <option value="Médenine">مدنين (Médenine)</option>
+                                    <option value="Monastir">المنستير (Monastir)</option>
+                                    <option value="Nabeul">نابل (Nabeul)</option>
+                                    <option value="Sfax">صفاقس (Sfax)</option>
+                                    <option value="Sidi Bouzid">سيدي بوزيد (Sidi Bouzid)</option>
+                                    <option value="Siliana">سليانة (Siliana)</option>
+                                    <option value="Sousse">سوسة (Sousse)</option>
+                                    <option value="Tataouine">تطاوين (Tataouine)</option>
+                                    <option value="Tozeur">توزر (Tozeur)</option>
+                                    <option value="Tunis">تونس العاصمة (Tunis)</option>
+                                    <option value="Zaghouan">زغوان (Zaghouan)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>مقر الإقامة / الحي / العنوان *</label>
+                                <input type="text" name="العنوان" id="client-address" required placeholder="مثال: حي الأمل، النهج...">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="submit-btn" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            ✨ تأكيد الطلب الان
+                        </button>
+                        <input type="hidden" name="_next" value="http://127.0.0.1:5500/index.html">
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link" style="display: inline-block; margin-top: 20px;">← Continuer vos achats</a>
+    </main>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

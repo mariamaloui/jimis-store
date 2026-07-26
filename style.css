@@ -1,0 +1,757 @@
+/* ==========================================
+   1. Reset & Global Styles
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ffe9f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* ==========================================
+   2. Header & Banner
+   ========================================== */
+.main-header {
+    background: #EE80B5;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+#profit {
+    text-align: center;
+    background: #e4b8c8;
+    padding: 8px 10px;
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ==========================================
+   3. Navigation Bar & Search Bar
+   ========================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #EE80B5;
+    padding: 10px 20px;
+    margin: 15px auto;
+    max-width: 1200px;
+    border-radius: 12px;
+    gap: 15px;
+}
+
+.search-container {
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.nav-right {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: 5px;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.icon-btn:hover {
+    transform: scale(1.15);
+}
+
+.shop-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #ff3b30;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    display: none;
+}
+
+/* ==========================================
+   3.5. Sidebar Menu
+   ========================================== */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background-color: white;
+    z-index: 999;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffe9f9;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.sidebar-header h3 {
+    color: #EE80B5;
+    font-size: 1.3rem;
+}
+
+.close-sidebar-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.category-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.category-list button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: #444;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.category-list button:hover {
+    background: #ffe9f9;
+    color: #EE80B5;
+    font-weight: bold;
+}
+
+/* ==========================================
+   4. Admin Panel
+   ========================================== */
+#admin-panel {
+    background: white;
+    border-left: 5px solid #EE80B5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+#admin-panel h2 {
+    color: #EE80B5;
+    margin-bottom: 15px;
+}
+
+#admin-panel label {
+    font-weight: 600;
+    color: #555;
+}
+
+#admin-panel input[type="text"],
+#admin-panel input[type="number"],
+#admin-panel input[type="file"] {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#admin-panel input:focus {
+    border-color: #EE80B5;
+}
+
+.admin-buttons button {
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.admin-buttons button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   5. Container, Sections & Product Grid
+   ========================================== */
+.shop-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.product-section {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #f8d0e5;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+    font-size: 1.5rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #fdfdfd;
+    cursor: pointer;
+}
+
+.slider-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.product-img.active {
+    opacity: 1;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    color: #333;
+    font-size: 1.1rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.prev-btn { left: 8px; }
+.next-btn { right: 8px; }
+
+.card-icon-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.product-details {
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.product-details h3 {
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+}
+
+.price-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #EE80B5;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 0.95rem;
+}
+
+.add-to-cart-btn {
+    background-color: #EE80B5;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: auto;
+    transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #d8679d;
+}
+
+.add-to-cart-btn.disabled,
+.add-to-cart-btn:disabled {
+    background-color: #ccc !important;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.out-of-stock-badge {
+    color: #d9534f;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* ==========================================
+   6. Color Swatches Styles
+   ========================================== */
+.color-swatches-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.color-swatch:hover {
+    transform: scale(1.15);
+}
+
+.color-swatch.active {
+    border-color: #EE80B5;
+    transform: scale(1.18);
+    box-shadow: 0 0 8px rgba(238, 128, 181, 0.6);
+}
+
+.selected-color-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #555;
+}
+
+/* ==========================================
+   7. Modal Welcome Overlay
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 10px 0;
+    justify-content: center;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.modal-btn.primary {
+    background: #EE80B5;
+    color: white;
+}
+
+/* ==========================================
+   8. Cart Page Styles
+   ========================================== */
+.cart-layout {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cart-items-list {
+    flex: 2;
+    min-width: 280px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.remove-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #ff3b30;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.cart-summary {
+    flex: 1;
+    min-width: 260px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    height: fit-content;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.summary-line.total {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #EE80B5;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #EE80B5;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background-color: #d8679d;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #EE80B5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ==========================================
+   9. Footer
+   ========================================== */
+footer {
+    background: white;
+    padding: 30px 20px;
+    margin-top: 40px;
+}
+
+.footer-header { text-align: center; margin-bottom: 20px; }
+#i { width: 25px; margin-top: 5px; }
+footer ul { display: flex; justify-content: center; gap: 40px; list-style: none; flex-wrap: wrap; }
+footer li { display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; }
+footer img { width: 35px; height: 35px; object-fit: contain; }
+
+/* ==========================================
+   9.5 Checkout Form (grille responsive)
+   ========================================== */
+.checkout-form-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #EE80B5;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.checkout-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.checkout-form-grid label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.checkout-form-grid input,
+.checkout-form-grid select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* ==========================================
+   10. Media Queries
+   ========================================== */
+
+/* Tablette et petits écrans : on empile les colonnes larges avant d'arriver au format téléphone */
+@media (max-width: 768px) {
+    .product-detail-container {
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .main-detail-img {
+        max-height: 300px;
+    }
+
+    #admin-panel {
+        padding: 15px;
+        margin: 15px 10px;
+    }
+
+    .category-checkboxes {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    
+    .search-container {
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .image-container {
+        height: 180px;
+    }
+    
+    .product-details h3 {
+        font-size: 0.85rem;
+    }
+    
+    .price {
+        font-size: 0.95rem;
+    }
+    
+    .add-to-cart-btn {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+    }
+
+    .shop-container {
+        padding: 12px;
+    }
+
+    /* Page détail produit : on empile l'image et les infos, on réduit les marges */
+    .product-detail-container {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .detail-gallery, .detail-info {
+        min-width: 100%;
+    }
+
+    .main-detail-img {
+        max-height: 260px;
+    }
+
+    .detail-info h2 {
+        font-size: 1.2rem;
+    }
+
+    /* Admin panel : on colle mieux au bord et on réduit le padding */
+    #admin-panel {
+        margin: 10px 5px;
+        padding: 12px;
+    }
+
+    #admin-panel form label {
+        font-size: 0.9rem;
+    }
+
+    /* Sidebar : ne dépasse jamais la largeur de l'écran sur très petits téléphones */
+    .sidebar {
+        width: 80%;
+        left: -85%;
+    }
+
+    /* Formulaire de checkout : une seule colonne sur mobile */
+    .checkout-form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cart-layout {
+        gap: 12px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .image-container {
+        height: 140px;
+    }
+
+    .shop-icon {
+        width: 26px;
+        height: 26px;
+    }
+}

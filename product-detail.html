@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Produit - Jimis Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-detail-container {
+            display: flex;
+            gap: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .detail-gallery { 
+            flex: 1; 
+            min-width: 280px; 
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .main-detail-img { 
+            width: 100%; 
+            border-radius: 12px; 
+            max-height: 420px; 
+            object-fit: cover; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .thumbnails-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .thumbnail-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .thumbnail-img:hover, .thumbnail-img.active {
+            border-color: #EE80B5;
+            transform: scale(1.05);
+        }
+        .detail-info { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 15px; }
+        .old-price { text-decoration: line-through; color: #888; margin-right: 10px; font-size: 1.1rem; }
+        .current-price { color: #EE80B5; font-size: 1.6rem; font-weight: bold; }
+        .out-of-stock-badge { color: #d9534f; font-weight: bold; }
+        .suggested-section { margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Jimis Store</h1>
+    </header>
+
+    <main class="shop-container">
+        <a href="index.html" class="back-link" style="text-align: left; margin-bottom: 15px;">← Retour aux produits</a>
+
+        <!-- Détails du produit -->
+        <div id="product-detail-card" class="product-detail-container">
+            <!-- Chargé dynamiquement via main.js -->
+        </div>
+
+        <!-- Produits suggérés -->
+        <section class="suggested-section">
+            <h3 class="section-title">Vous aimerez aussi ✨</h3>
+            <div class="product-grid" id="suggested-products-grid">
+                <!-- Chargé dynamiquement via main.js -->
+            </div>
+        </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

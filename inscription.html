@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte / Connexion - Jimis Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .signup-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .signup-form { display: flex; flex-direction: column; gap: 15px; }
+        .signup-form label { font-weight: bold; color: #333; font-size: 0.9rem; }
+        .signup-form input { padding: 10px; border: 1px solid #ccc; border-radius: 8px; outline: none; }
+        .submit-btn { background-color: #EE80B5; color: white; border: none; padding: 12px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        .submit-btn:hover { background-color: #d8679d; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #EE80B5; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Jimis Store</h1>
+    </header>
+
+    <main class="signup-container">
+        <h2 style="text-align: center; margin-bottom: 20px; color: #333;">S'inscrire / Connexion</h2>
+        
+        <form id="inscription-form" class="signup-form">
+            <label for="email">Adresse E-mail</label>
+            <input type="email" id="email" placeholder="abc123@gmail.com" required>
+
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+
+            <button type="submit" class="submit-btn">Se connecter / Créer un compte</button>
+        </form>
+
+        <a href="index.html" class="back-link">← Retour à l'accueil</a>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="inscription.js"></script>
+
+</body>
+</html>
